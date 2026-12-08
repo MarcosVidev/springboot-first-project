@@ -2,6 +2,7 @@ package com.example.course.config;
 
 import com.example.course.entities.Order;
 import com.example.course.entities.User;
+import com.example.course.entities.enums.OrderStatus;
 import com.example.course.repositories.OrderRepository;
 import com.example.course.repositories.UserRepository;
 import org.springframework.boot.CommandLineRunner;
@@ -18,6 +19,7 @@ import java.util.Arrays;
 public class TestConfig implements CommandLineRunner {
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
+
     public TestConfig(UserRepository userRepository, OrderRepository orderRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
@@ -42,16 +44,19 @@ public class TestConfig implements CommandLineRunner {
         Order order = Order.builder()
                 .id(null)
                 .moment(Instant.parse("2019-06-20T19:53:07Z"))//o horário tem que ser nesse formato para se adaptar com o horário da máquina do usuário que abrir o banco de dados!
+                .orderStatus(OrderStatus.PAID)
                 .client(user)
                 .build();
         Order order2 = Order.builder()
                 .id(null)
                 .moment(Instant.parse("2019-07-21T03:42:10Z"))
+                .orderStatus(OrderStatus.WAITING_PAYMENT)
                 .client(user2)
                 .build();
         Order order3 = Order.builder()
                 .id(null)
                 .moment(Instant.parse("2019-07-22T15:21:22Z"))
+                .orderStatus(OrderStatus.WAITING_PAYMENT)
                 .client(user)
                 .build();
         userRepository.saveAll(Arrays.asList(user, user2));//Returns an unmodifiable list containing two elements.
