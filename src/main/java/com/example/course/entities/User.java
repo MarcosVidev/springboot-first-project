@@ -1,17 +1,18 @@
 package com.example.course.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 @Builder
 @Entity
 @Table(name = "tb_user")
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class User implements Serializable {
@@ -22,4 +23,7 @@ public class User implements Serializable {
     private String email;
     private String password;
     private String phone;
+    @JsonIgnore//serve para parar uma instacição infinita, ja que um fica puxando o outro e acaba caindo em um loop eterno
+    @OneToMany(mappedBy = "client") //incrementa no código a associação um para muitos, ja que um usuário por fazer muitos pdidos
+    private List<Order> orders = new ArrayList<>();//coleção NUNCA coloca o set, ja que os pedidos só serão atualizados pelos prórprios clientes!
 }

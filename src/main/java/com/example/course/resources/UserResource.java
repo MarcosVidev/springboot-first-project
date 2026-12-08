@@ -1,5 +1,6 @@
 package com.example.course.resources;
 
+
 import com.example.course.entities.User;
 import com.example.course.services.UserService;
 import lombok.Builder;
@@ -10,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.Optional;
 
 //Controller e Resource é a mesma coisa!!
 @RestController
