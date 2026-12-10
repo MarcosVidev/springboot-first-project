@@ -1,8 +1,10 @@
 package com.example.course.config;
 
+import com.example.course.entities.Category;
 import com.example.course.entities.Order;
 import com.example.course.entities.User;
 import com.example.course.entities.enums.OrderStatus;
+import com.example.course.repositories.CategoryRepository;
 import com.example.course.repositories.OrderRepository;
 import com.example.course.repositories.UserRepository;
 import org.springframework.boot.CommandLineRunner;
@@ -19,10 +21,12 @@ import java.util.Arrays;
 public class TestConfig implements CommandLineRunner {
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
+    private final CategoryRepository categoryRepository;
 
-    public TestConfig(UserRepository userRepository, OrderRepository orderRepository) {
+    public TestConfig(UserRepository userRepository, OrderRepository orderRepository, CategoryRepository categoryRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     @Override
@@ -59,7 +63,20 @@ public class TestConfig implements CommandLineRunner {
                 .orderStatus(OrderStatus.WAITING_PAYMENT)
                 .client(user)
                 .build();
+        Category category = Category.builder()
+                .id(null)
+                .name("Electronics")
+                .build();
+        Category category2 = Category.builder()
+                .id(null)
+                .name("Books")
+                .build();
+        Category category3 = Category.builder()
+                .id(null)
+                .name("Computers")
+                .build();
         userRepository.saveAll(Arrays.asList(user, user2));//Returns an unmodifiable list containing two elements.
         orderRepository.saveAll(Arrays.asList(order, order2, order3));
+        categoryRepository.saveAll(Arrays.asList(category, category2, category3));
     }
 }
