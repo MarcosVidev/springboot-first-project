@@ -2,10 +2,12 @@ package com.example.course.config;
 
 import com.example.course.entities.Category;
 import com.example.course.entities.Order;
+import com.example.course.entities.Product;
 import com.example.course.entities.User;
 import com.example.course.entities.enums.OrderStatus;
 import com.example.course.repositories.CategoryRepository;
 import com.example.course.repositories.OrderRepository;
+import com.example.course.repositories.ProductRepository;
 import com.example.course.repositories.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
@@ -22,11 +24,13 @@ public class TestConfig implements CommandLineRunner {
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
-    public TestConfig(UserRepository userRepository, OrderRepository orderRepository, CategoryRepository categoryRepository) {
+    public TestConfig(UserRepository userRepository, OrderRepository orderRepository, CategoryRepository categoryRepository, ProductRepository productRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
     }
 
     @Override
@@ -75,8 +79,44 @@ public class TestConfig implements CommandLineRunner {
                 .id(null)
                 .name("Computers")
                 .build();
+        Product product = Product.builder()
+                .id(null)
+                .name("Televisão")
+                .description("22'")
+                .price(2000.0)
+                .imgURL("")
+                .build();
+        Product product1 = Product.builder()
+                .id(null)
+                .name("Smart TV")
+                .description("Nulla eu imperdiet purus. Maecenas ante.")
+                .price(2190.0)
+                .imgURL("")
+                .build();
+        Product product2 = Product.builder()
+                .id(null)
+                .name("Macbook Pro")
+                .description("Nam eleifend maximus tortor, at mollis.")
+                .price(1250.0)
+                .imgURL("")
+                .build();
+        Product product3 = Product.builder()
+                .id(null)
+                .name("PC Gamer")
+                .description("Donec aliquet odio ac rhoncus cursus.")
+                .price(1200.0)
+                .imgURL("")
+                .build();
+        Product product4 = Product.builder()
+                .id(null)
+                .name("Rails for Dummies")
+                .description("Cras fringilla convallis sem vel faucibus.")
+                .price(100.99)
+                .imgURL("")
+                .build();
         userRepository.saveAll(Arrays.asList(user, user2));//Returns an unmodifiable list containing two elements.
         orderRepository.saveAll(Arrays.asList(order, order2, order3));
         categoryRepository.saveAll(Arrays.asList(category, category2, category3));
+        productRepository.saveAll(Arrays.asList(product, product1, product2, product3, product4));
     }
 }
